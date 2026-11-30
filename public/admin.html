@@ -65,7 +65,12 @@ button,a.btn{border:0;border-radius:10px;padding:11px 14px;min-height:44px;font:
     const opts = options || {};
     const headers = Object.assign({ 'Authorization': 'Bearer ' + token }, opts.headers || {});
     if (opts.body) headers['Content-Type'] = 'application/json';
-    const response = await fetch(path, Object.assign({}, opts, { headers: headers, cache: 'no-store' }));
+    let response;
+    try {
+      response = await fetch(path, Object.assign({}, opts, { headers: headers, cache: 'no-store' }));
+    } catch (_) {
+      throw new Error('ارتباط با سرور برقرار نشد. اینترنت را بررسی کن و دوباره تلاش کن.');
+    }
     const data = await response.json().catch(() => ({}));
     if (!response.ok) {
       if (response.status === 401) throw new Error('رمز دسترسی درست نیست.');
@@ -173,11 +178,12 @@ button,a.btn{border:0;border-radius:10px;padding:11px 14px;min-height:44px;font:
 
   async function login(candidate) {
     token = candidate;
-    const data = await api('/api/admin/leads?limit=1');
-    sessionStorage.setItem('mrMuscleAdminToken', token);
+    // Load the dashboard data before revealing the private panel.
+    // If the server is unavailable, the login form stays visible.
+    await loadLeads(false);
+    try { sessionStorage.setItem('mrMuscleAdminToken', token); } catch (_) {}
     loginPanel.classList.add('hidden');
     dashboard.classList.remove('hidden');
-    await loadLeads(false);
   }
 
   document.getElementById('loginButton').addEventListener('click', async () => {
@@ -206,7 +212,7 @@ button,a.btn{border:0;border-radius:10px;padding:11px 14px;min-height:44px;font:
   });
 
   function logout() {
-    sessionStorage.removeItem('mrMuscleAdminToken');
+    try { sessionStorage.removeItem('mrMuscleAdminToken'); } catch (_) {}
     token = '';
     nextCursor = null;
     dashboard.classList.add('hidden');
@@ -216,7 +222,8 @@ button,a.btn{border:0;border-radius:10px;padding:11px 14px;min-height:44px;font:
   }
   document.getElementById('logoutButton').addEventListener('click', logout);
 
-  const saved = sessionStorage.getItem('mrMuscleAdminToken');
+  let saved = '';
+  try { saved = sessionStorage.getItem('mrMuscleAdminToken') || ''; } catch (_) {}
   if (saved) {
     login(saved).catch(error => {
       logout();
