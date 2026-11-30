@@ -9,7 +9,7 @@
 - نام Worker در `wrangler.jsonc` با Worker موجود و آدرس `mr-muscle-consultation.majnoonierfan.workers.dev` هماهنگ شده است.
 - پروژه باید از ریشه مخزن منتشر شود.
 - دستور انتشار: `npx wrangler deploy`
-- Worker قدیمی با نام `mr-muscle-consultation` را به‌عنوان مقصد این نسخه انتخاب نکن؛ نسخه جدید جداست تا Worker قبلی ناخواسته بازنویسی نشود.
+- مقصد انتشار همین Worker موجود با نام `mr-muscle-consultation` است؛ در نتیجه این انتشار کد فعلی آن Worker را به‌روزرسانی می‌کند و فضای KV با شناسه ثبت‌شده در فایل را نگه می‌دارد.
 
 ## فضای ذخیره‌سازی
 
