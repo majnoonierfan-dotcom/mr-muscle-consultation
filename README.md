@@ -6,7 +6,7 @@
 
 - شاخه اصلی و مرجع انتشار: `main`
 - شاخه `fresh-mobile-v2` شاخه توسعه‌ای است که محتوایش در `main` ادغام شده؛ برای انتشار اصلی از `main` استفاده کن.
-- نام Worker در `wrangler.jsonc` باید دقیقاً `mr-muscle-consultation-v2` باشد.
+- نام Worker در `wrangler.jsonc` با Worker موجود و آدرس `mr-muscle-consultation.majnoonierfan.workers.dev` هماهنگ شده است.
 - پروژه باید از ریشه مخزن منتشر شود.
 - دستور انتشار: `npx wrangler deploy`
 - Worker قدیمی با نام `mr-muscle-consultation` را به‌عنوان مقصد این نسخه انتخاب نکن؛ نسخه جدید جداست تا Worker قبلی ناخواسته بازنویسی نشود.
@@ -20,7 +20,7 @@
 رمز باید روی خود Worker و در زمان اجرا ثبت شود، نه در تنظیمات ساخت پروژه:
 
 1. Workers & Pages را باز کن.
-2. Worker با نام `mr-muscle-consultation-v2` را انتخاب کن.
+2. Worker با نام `mr-muscle-consultation` را انتخاب کن.
 3. به Settings → Variables and Secrets برو.
 4. یک Secret با نام `ADMIN_TOKEN` بساز.
 5. مقدار محرمانه حداقل ۳۲ نویسه‌ای خودت را وارد و Save and Deploy را اجرا کن.
@@ -29,9 +29,9 @@
 
 ## نشانی‌های نسخه جدید
 
-- فرم مشتریان: `https://mr-muscle-consultation-v2.majnoonierfan.workers.dev/`
-- پنل مربی: `https://mr-muscle-consultation-v2.majnoonierfan.workers.dev/admin.html`
-- سلامت API: `https://mr-muscle-consultation-v2.majnoonierfan.workers.dev/api/health`
+- فرم مشتریان: `https://mr-muscle-consultation.majnoonierfan.workers.dev/`
+- پنل مربی: `https://mr-muscle-consultation.majnoonierfan.workers.dev/admin.html`
+- سلامت API: `https://mr-muscle-consultation.majnoonierfan.workers.dev/api/health`
 
 توجه: ثبت این نشانی‌ها در README به‌تنهایی به معنی انتشار موفق Worker نیست. بعد از انتشار باید پاسخ API، بارگذاری فایل‌های صفحه و ورود پنل جداگانه آزمایش شوند.
 
