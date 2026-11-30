@@ -1,39 +1,44 @@
-# نسخه تازه سایت مشاوره آقای عضله (Cloudflare Worker)
+# سایت فرم مشاوره ۷ سؤالی آقای عضله
 
-این شاخه مستقل از نسخه قبلی است. سایت قبلی و شاخه main تغییر نمی‌کنند.
+این پروژه شامل فرم موبایل‌پسند، ثبت درخواست‌ها در Cloudflare KV و پنل خصوصی مربی است.
 
-## امکانات
-- فرم مشتری با دقیقاً ۷ سؤال
-- نمایش دکمه ثبت فقط بعد از پاسخ به هر ۷ سؤال
-- راهنمای مرحله‌به‌مرحله تکمیل و ثبت
-- طراحی راست‌چین، سازگار با موبایل و بدون عرض ثابت یا اسکرول افقی
-- ثبت درخواست‌ها در فضای KV مختص همین Worker
-- صفحه خصوصی مربی در `/admin.html`؛ بدون رمز مدیر، پاسخ‌ها قابل مشاهده نیستند
-- تغییر وضعیت درخواست به «پیگیری شد»، کپی آیدی و حذف درخواست
-- ذخیره اطلاعات تا ۱۸۰ روز و محدودیت ضداسپم
+## نسخه مرجع انتشار
 
-## انتشار Worker جدید
-1. در Cloudflare برو به **Workers & Pages** و گزینه **Create application** را بزن.
-2. **Connect to Git** را انتخاب کن و مخزن `majnoonierfan-dotcom/mr-muscle-consultation` را وصل کن.
-3. شاخه `fresh-mobile-v2` را به‌عنوان شاخهٔ اصلی انتشار (Production branch) انتخاب کن؛ نه `main`. مسیر ریشه پروژه همان ریشه مخزن است.
-4. دستور انتشار را `npx wrangler deploy` قرار بده و Worker را بساز. تنظیمات Wrangler نام Worker را `mr-muscle-consultation-v2` می‌گذارد.
-5. فایل Wrangler یک KV binding به نام `LEADS` دارد. هنگام اجرای `wrangler deploy` کلادفلر می‌تواند namespace را خودکار ایجاد کند؛ اگر در انتشار خطای KV دیدی، در **Settings → Bindings → Add → KV Namespace** یک فضای ذخیره‌سازی انتخاب و binding را دقیقاً `LEADS` نام‌گذاری کن.
-6. بعد از اولین انتشار، در **Settings → Variables and Secrets → Add → Secret** یک Secret بساز:
-   - نام: `ADMIN_TOKEN`
-   - مقدار: یک رمز تصادفی محرمانه با حداقل ۳۲ نویسه
-   سپس **Save and Deploy** را بزن.
-7. آدرس عمومی فرم از این الگو خواهد بود: `https://mr-muscle-consultation-v2.majnoonierfan.workers.dev/`
-   پنل خصوصی: `https://mr-muscle-consultation-v2.majnoonierfan.workers.dev/admin.html`
+- شاخه اصلی و مرجع انتشار: `main`
+- شاخه `fresh-mobile-v2` شاخه توسعه‌ای است که محتوایش در `main` ادغام شده؛ برای انتشار اصلی از `main` استفاده کن.
+- نام Worker در `wrangler.jsonc` باید دقیقاً `mr-muscle-consultation-v2` باشد.
+- پروژه باید از ریشه مخزن منتشر شود.
+- دستور انتشار: `npx wrangler deploy`
+- Worker قدیمی با نام `mr-muscle-consultation` را به‌عنوان مقصد این نسخه انتخاب نکن؛ نسخه جدید جداست تا Worker قبلی ناخواسته بازنویسی نشود.
 
-## ورود مربی
-برای ورود به پنل، همان مقدار محرمانه `ADMIN_TOKEN` را وارد کن. این رمز در فایل‌های عمومی یا مخزن ذخیره نمی‌شود؛ فقط در Secretهای Cloudflare قرار می‌گیرد. آن را به مشتریان نده.
+## فضای ذخیره‌سازی
 
-## نکته
-ساخت فایل‌ها و شاخه Git به‌تنهایی Worker را در Cloudflare منتشر نمی‌کند. انتشار نهایی و ساخت Secret باید در حساب Cloudflare انجام شود. نسخه قبلی روی شاخه `main` و Worker قبلی دست‌نخورده باقی می‌ماند.
+فایل `wrangler.jsonc` اتصال `LEADS` را به فضای KV موجود با شناسه ثبت‌شده در فایل تنظیم کرده است. فضای جدید نساز و شناسه را عوض نکن، مگر اینکه انتقال داده‌ها جداگانه برنامه‌ریزی شده باشد؛ درخواست‌های قبلی ممکن است در فضای فعلی ذخیره شده باشند.
 
+## رمز پنل مربی
 
-## تنظیمات ساخت Workers Builds
-- ریشه پروژه: `/`
-- Build command: خالی (نیازی به build جداگانه نیست)
-- Deploy command: `npx wrangler deploy`
-- نام Worker در داشبورد باید دقیقاً `mr-muscle-consultation-v2` باشد؛ Cloudflare برای اتصال Git، تطابق این نام با مقدار `name` در Wrangler را لازم می‌داند.
+رمز باید روی خود Worker و در زمان اجرا ثبت شود، نه در تنظیمات ساخت پروژه:
+
+1. Workers & Pages را باز کن.
+2. Worker با نام `mr-muscle-consultation-v2` را انتخاب کن.
+3. به Settings → Variables and Secrets برو.
+4. یک Secret با نام `ADMIN_TOKEN` بساز.
+5. مقدار محرمانه حداقل ۳۲ نویسه‌ای خودت را وارد و Save and Deploy را اجرا کن.
+
+رمز را در چت، GitHub یا فایل‌های عمومی قرار نده.
+
+## نشانی‌های نسخه جدید
+
+- فرم مشتریان: `https://mr-muscle-consultation-v2.majnoonierfan.workers.dev/`
+- پنل مربی: `https://mr-muscle-consultation-v2.majnoonierfan.workers.dev/admin.html`
+- سلامت API: `https://mr-muscle-consultation-v2.majnoonierfan.workers.dev/api/health`
+
+توجه: ثبت این نشانی‌ها در README به‌تنهایی به معنی انتشار موفق Worker نیست. بعد از انتشار باید پاسخ API، بارگذاری فایل‌های صفحه و ورود پنل جداگانه آزمایش شوند.
+
+## امکانات فرم
+
+- دقیقاً ۷ سؤال
+- نمایش دکمه ثبت پس از پاسخ به هر ۷ سؤال
+- راهنمای تکمیل فرم و طراحی راست‌چین مناسب موبایل
+- ثبت درخواست‌ها در KV تا ۱۸۰ روز
+- پنل مربی برای مشاهده، پیگیری، کپی آیدی و حذف درخواست‌ها
