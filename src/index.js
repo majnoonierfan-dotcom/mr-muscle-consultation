@@ -193,11 +193,13 @@ export default {
         }
       }
       const assetsReady = Boolean(env.ASSETS && typeof env.ASSETS.fetch === "function");
+      const adminReady = Boolean(env.ADMIN_TOKEN && String(env.ADMIN_TOKEN).length >= 32);
       const ready = storage === "ready" && assetsReady;
       return json({
         ok: ready,
         storage: storage,
-        assets: assetsReady ? "ready" : "not_configured"
+        assets: assetsReady ? "ready" : "not_configured",
+        admin: adminReady ? "ready" : "not_configured"
       }, ready ? 200 : 503);
     }
     if (url.pathname === "/api/leads" && request.method === "POST") {
