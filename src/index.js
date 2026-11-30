@@ -182,8 +182,23 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === "/api/health" && request.method === "GET") {
-      const ready = Boolean(env.LEADS);
-      return json({ ok: ready, storage: ready ? "ready" : "not_configured" }, ready ? 200 : 503);
+      let storage = "not_configured";
+      if (env.LEADS) {
+        try {
+          // Read-only probe: does not create, change, or delete consultation data.
+          await env.LEADS.get("__mr_muscle_health_probe__");
+          storage = "ready";
+        } catch (_) {
+          storage = "unavailable";
+        }
+      }
+      const assetsReady = Boolean(env.ASSETS && typeof env.ASSETS.fetch === "function");
+      const ready = storage === "ready" && assetsReady;
+      return json({
+        ok: ready,
+        storage: storage,
+        assets: assetsReady ? "ready" : "not_configured"
+      }, ready ? 200 : 503);
     }
     if (url.pathname === "/api/leads" && request.method === "POST") {
       return handleSubmit(request, env);
@@ -194,6 +209,13 @@ export default {
     if (url.pathname.startsWith("/api/")) {
       return json({ error: "not_found" }, 404);
     }
-    return env.ASSETS.fetch(request);
+    if (!env.ASSETS || typeof env.ASSETS.fetch !== "function") {
+      return json({ error: "assets_not_configured" }, 503);
+    }
+    try {
+      return await env.ASSETS.fetch(request);
+    } catch (_) {
+      return json({ error: "assets_unavailable" }, 503);
+    }
   }
 };
