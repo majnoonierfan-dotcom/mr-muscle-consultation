@@ -485,7 +485,8 @@
       const saved = getSavedToken();
       if (saved && !token && !autoLoginStarted) {
         autoLoginStarted = true;
-        login(saved, true).catch(error => {
+        login(saved).catch(error => {
+          token = '';
           clearSavedToken();
           showMessage(loginMessage, error.message, true);
           loginPanel.classList.remove('hidden');
@@ -671,7 +672,7 @@
     renderLeads();
   }
 
-  async function login(candidate, fromSession) {
+  async function login(candidate) {
     token = candidate;
     await loadLeads(false);
     saveToken(token);
@@ -690,7 +691,7 @@
     }
     loginButton.disabled = true;
     try {
-      await login(candidate, false);
+      await login(candidate);
     } catch (error) {
       token = '';
       showMessage(loginMessage, error.message, true);
@@ -731,6 +732,9 @@
   filterSelect.addEventListener('change', renderLeads);
   customerTab.addEventListener('click', () => setView('customer'));
   coachTab.addEventListener('click', () => setView('coach'));
+  tokenInput.addEventListener('keydown', event => {
+    if (event.key === 'Enter') loginButton.click();
+  });
 
   if (window.location.hash === '#coach') setView('coach');
   else setView('customer');
