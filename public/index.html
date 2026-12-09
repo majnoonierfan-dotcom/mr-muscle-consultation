@@ -74,6 +74,49 @@
     @media(max-width:480px){.page{width:calc(100% - 24px);padding-top:14px}.hero{padding:21px 17px;border-radius:20px}.form-card{padding:18px 14px}.guide{padding:14px}.choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:350px){.choices{grid-template-columns:1fr}.tag{font-size:10px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  
+    .panel-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 16px}
+    .panel-tab{min-height:46px;border:1px solid rgba(233,196,106,.28);border-radius:13px;background:rgba(255,255,255,.045);color:#d7deea;font-weight:900;font-size:13px;cursor:pointer}
+    .panel-tab.active{background:linear-gradient(120deg,#f5df9e,#d8b45c);border-color:#e9c46a;color:#17140d;box-shadow:0 8px 22px rgba(188,148,67,.16)}
+    .coach-view{width:100%}
+    .coach-login{margin-top:14px}
+    .coach-login label{display:block;color:#f4f2eb;font-weight:800;font-size:14px;margin:0 0 8px}
+    .coach-message{display:none;margin-top:12px;padding:12px;border:1px solid rgba(60,199,131,.35);border-radius:12px;background:rgba(23,83,60,.2);color:#c9f4dc;font-size:12px}
+    .coach-message.show{display:block}
+    .coach-message.error{border-color:rgba(244,112,112,.4);background:rgba(91,30,30,.25);color:#ffd3d3}
+    .coach-dashboard{margin-top:14px}
+    .coach-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+    .coach-stat{min-width:0;padding:13px 10px;border:1px solid var(--line);border-radius:15px;background:var(--panel);text-align:center}
+    .coach-stat span{display:block;color:var(--muted);font-size:10px}
+    .coach-stat strong{display:block;margin-top:3px;color:var(--gold2);font-size:23px;font-variant-numeric:tabular-nums}
+    .coach-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:12px 0}
+    .coach-tools .text-input{height:45px;font-size:12px}
+    .coach-tools select{width:100%;min-width:0;height:45px;border:1px solid #435064;border-radius:12px;background:#0d141e;color:#fff;padding:7px 10px;font-size:12px}
+    .coach-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+    .coach-toolbar strong{color:var(--gold2);font-size:14px}
+    .coach-toolbar-actions{display:flex;flex-wrap:wrap;gap:7px}
+    .coach-action{min-height:40px;padding:8px 12px;border:1px solid #435064;border-radius:10px;background:#263344;color:#fff;font-size:11px;font-weight:800;cursor:pointer}
+    .coach-action.primary{background:linear-gradient(120deg,#f5df9e,#d8b45c);border:0;color:#17140d}
+    .coach-action.success{background:#123a2a;border-color:#28633c;color:#d0f7dc}
+    .coach-action.danger{background:#421b1b;border-color:#813535;color:#ffdada}
+    .coach-action:disabled{opacity:.55;cursor:wait}
+    .coach-lead{padding:14px;margin:10px 0;border:1px solid var(--line);border-radius:15px;background:rgba(20,27,38,.92)}
+    .coach-lead-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+    .coach-lead-title{font-size:12px;font-weight:900;color:var(--gold2)}
+    .coach-state{font-size:10px;padding:3px 9px;border-radius:99px;background:rgba(233,196,106,.14);color:var(--gold2)}
+    .coach-state.contacted{background:rgba(60,199,131,.14);color:#a7efc7}
+    .coach-lead-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+    .coach-field{min-width:0;padding:8px 9px;border-radius:9px;background:#111a25}
+    .coach-field small{display:block;color:#98a5b7;font-size:10px}
+    .coach-field strong{display:block;color:#f2f3f5;font-size:12px;overflow-wrap:anywhere}
+    .coach-lead-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+    .coach-lead-actions .coach-action{flex:1 1 105px}
+    .coach-empty{padding:24px 12px;margin:10px 0;border:1px dashed #465366;border-radius:14px;text-align:center;color:#a9b3c2;font-size:12px}
+    .coach-details{padding:15px;margin:12px 0;border:1px solid rgba(233,196,106,.3);border-radius:15px;background:rgba(233,196,106,.055)}
+    .coach-details h3{margin:0 0 10px;color:var(--gold2);font-size:14px}
+    .coach-note{margin:12px 2px 0;color:#8995a6;font-size:10px}
+    @media(max-width:420px){.coach-stats{gap:6px}.coach-stat{padding:11px 5px}.coach-stat strong{font-size:20px}.coach-lead-grid{grid-template-columns:1fr}}
+
   </style>
 </head>
 <body>
@@ -82,6 +125,13 @@
       <div class="brand">آقای عضله</div>
       <div class="tag">مشاوره تخصصی تناسب اندام</div>
     </header>
+
+    <nav class="panel-switch" aria-label="انتخاب پنل">
+      <button type="button" class="panel-tab active" id="customerTab" aria-pressed="true">پنل مشتری</button>
+      <button type="button" class="panel-tab" id="coachTab" aria-pressed="false">پنل مربی</button>
+    </nav>
+
+    <section id="customerView" class="customer-view">
 
     <section class="hero">
       <div class="hero-kicker">MR MUSCLE · COACHING</div>
@@ -178,11 +228,66 @@
         <textarea id="messageText" readonly aria-label="متن آماده ارسال در روبیکا"></textarea>
       </div>
     </form>
+    </section>
+
+    <section id="coachView" class="coach-view hidden" aria-labelledby="coachHeading">
+      <div class="intro">
+        <h2 id="coachHeading">داشبورد مربی</h2>
+        <p>مدیریت درخواست‌های مشاوره آقای عضله</p>
+      </div>
+
+      <section class="form-card coach-login" id="coachLoginPanel">
+        <label for="coachToken">ورود مربی</label>
+        <input class="text-input" id="coachToken" type="password" autocomplete="current-password" placeholder="رمز محرمانه را وارد کن" aria-label="رمز محرمانه مربی">
+        <button class="submit" id="coachLoginButton" type="button" style="margin-top:12px">ورود به پنل مربی</button>
+        <p class="submit-note">رمز فقط برای ورود استفاده می‌شود؛ در صفحه نمایش داده نمی‌شود و داخل کد سایت قرار ندارد.</p>
+        <div class="coach-message" id="coachLoginMessage" role="alert"></div>
+      </section>
+
+      <section class="coach-dashboard hidden" id="coachDashboard">
+        <div class="coach-stats" aria-label="آمار درخواست‌ها">
+          <div class="coach-stat"><span>کل درخواست‌ها</span><strong id="coachTotal">۰</strong></div>
+          <div class="coach-stat"><span>درخواست جدید</span><strong id="coachNew">۰</strong></div>
+          <div class="coach-stat"><span>پیگیری‌شده</span><strong id="coachContacted">۰</strong></div>
+        </div>
+
+        <div class="form-card" style="padding:16px">
+          <div class="coach-toolbar">
+            <strong id="coachCountText">درخواست‌های مشاوره</strong>
+            <div class="coach-toolbar-actions">
+              <button type="button" class="coach-action" id="coachRefreshButton">به‌روزرسانی</button>
+              <button type="button" class="coach-action" id="coachLogoutButton">خروج از پنل</button>
+            </div>
+          </div>
+          <div class="coach-tools">
+            <input class="text-input" id="coachSearch" type="search" placeholder="جستجو آیدی یا نوع مشاوره" aria-label="جستجو آیدی یا نوع مشاوره">
+            <select id="coachFilter" aria-label="فیلتر وضعیت">
+              <option value="all">همه درخواست‌ها</option>
+              <option value="new">درخواست جدید</option>
+              <option value="contacted">پیگیری‌شده</option>
+            </select>
+          </div>
+          <div class="coach-message" id="coachDashboardMessage" role="status"></div>
+          <section class="coach-details hidden" id="coachDetails" aria-live="polite">
+            <h3>جزئیات درخواست</h3>
+            <div class="coach-lead-grid" id="coachDetailsGrid"></div>
+            <div class="coach-lead-actions">
+              <button type="button" class="coach-action" id="coachCloseDetails">بستن جزئیات</button>
+            </div>
+          </section>
+          <div id="coachLeadsList" aria-live="polite"></div>
+          <div class="coach-toolbar-actions" style="margin-top:12px">
+            <button type="button" class="coach-action hidden" id="coachOlderButton">درخواست‌های قدیمی‌تر</button>
+          </div>
+          <p class="coach-note">اطلاعات درخواست‌ها حداکثر ۱۸۰ روز نگهداری می‌شود. از این بخش می‌توانی درخواست‌ها را بررسی، پیگیری یا حذف کنی.</p>
+        </div>
+      </section>
+    </section>
 
     <footer class="footer">
       آقای عضله · مشاوره تخصصی و اصولی تناسب اندام<br>
       <a href="https://rubika.ir/varzesh_calisthenics" target="_blank" rel="noopener">ارتباط در روبیکا: @varzesh_calisthenics</a><br>
-      <a class="coach-link" href="/admin.html" rel="nofollow">ورود مربی · دیدن مشتری‌ها</a>
+
     </footer>
   </main>
 
@@ -322,5 +427,314 @@
   updateProgress();
 })();
 </script>
+
+<script>
+(() => {
+  'use strict';
+  const customerTab = document.getElementById('customerTab');
+  const coachTab = document.getElementById('coachTab');
+  const customerView = document.getElementById('customerView');
+  const coachView = document.getElementById('coachView');
+  const loginPanel = document.getElementById('coachLoginPanel');
+  const dashboard = document.getElementById('coachDashboard');
+  const tokenInput = document.getElementById('coachToken');
+  const loginButton = document.getElementById('coachLoginButton');
+  const loginMessage = document.getElementById('coachLoginMessage');
+  const dashboardMessage = document.getElementById('coachDashboardMessage');
+  const leadsBox = document.getElementById('coachLeadsList');
+  const countText = document.getElementById('coachCountText');
+  const searchInput = document.getElementById('coachSearch');
+  const filterSelect = document.getElementById('coachFilter');
+  const olderButton = document.getElementById('coachOlderButton');
+  const detailsPanel = document.getElementById('coachDetails');
+  const detailsGrid = document.getElementById('coachDetailsGrid');
+  let token = '';
+  let allLeads = [];
+  let nextCursor = null;
+  let autoLoginStarted = false;
+
+  function faNumber(value) {
+    return Number(value || 0).toLocaleString('fa-IR');
+  }
+
+  function showMessage(element, message, error) {
+    element.textContent = message;
+    element.classList.toggle('error', Boolean(error));
+    element.classList.add('show');
+  }
+
+  function clearMessage(element) {
+    element.textContent = '';
+    element.classList.remove('show', 'error');
+  }
+
+  function setView(view) {
+    const coach = view === 'coach';
+    customerView.classList.toggle('hidden', coach);
+    coachView.classList.toggle('hidden', !coach);
+    customerTab.classList.toggle('active', !coach);
+    coachTab.classList.toggle('active', coach);
+    customerTab.setAttribute('aria-pressed', String(!coach));
+    coachTab.setAttribute('aria-pressed', String(coach));
+    try {
+      const hash = coach ? '#coach' : '#customer';
+      if (window.location.hash !== hash) history.replaceState(null, '', hash);
+    } catch (_) {}
+    if (coach) {
+      const saved = getSavedToken();
+      if (saved && !token && !autoLoginStarted) {
+        autoLoginStarted = true;
+        login(saved, true).catch(error => {
+          clearSavedToken();
+          showMessage(loginMessage, error.message, true);
+          loginPanel.classList.remove('hidden');
+          dashboard.classList.add('hidden');
+        }).finally(() => { autoLoginStarted = false; });
+      }
+    }
+  }
+
+  function getSavedToken() {
+    try { return sessionStorage.getItem('mrMuscleAdminToken') || ''; } catch (_) { return ''; }
+  }
+
+  function saveToken(value) {
+    try { sessionStorage.setItem('mrMuscleAdminToken', value); } catch (_) {}
+  }
+
+  function clearSavedToken() {
+    try { sessionStorage.removeItem('mrMuscleAdminToken'); } catch (_) {}
+  }
+
+  async function api(path, options) {
+    const opts = options || {};
+    const headers = Object.assign({ 'Authorization': 'Bearer ' + token }, opts.headers || {});
+    if (opts.body) headers['Content-Type'] = 'application/json';
+    let response;
+    try {
+      response = await fetch(path, Object.assign({}, opts, { headers, cache: 'no-store' }));
+    } catch (_) {
+      throw new Error('ارتباط با سرور برقرار نشد. اینترنت را بررسی کن و دوباره تلاش کن.');
+    }
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      if (response.status === 401) throw new Error('رمز دسترسی درست نیست.');
+      if (data.error === 'admin_not_configured') throw new Error('تنظیم رمز مدیریتی در Cloudflare هنوز انجام نشده است.');
+      if (data.error === 'storage_unavailable') throw new Error('اتصال فضای ذخیره‌سازی برقرار نیست.');
+      throw new Error('دریافت درخواست‌ها انجام نشد. دوباره تلاش کن.');
+    }
+    return data;
+  }
+
+  function addField(parent, label, value) {
+    const item = document.createElement('div');
+    item.className = 'coach-field';
+    const small = document.createElement('small');
+    small.textContent = label;
+    const strong = document.createElement('strong');
+    strong.textContent = value === null || value === undefined || value === '' ? '—' : String(value);
+    item.append(small, strong);
+    parent.appendChild(item);
+  }
+
+  function makeButton(parent, label, className, action) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'coach-action ' + (className || '');
+    button.textContent = label;
+    button.addEventListener('click', action);
+    parent.appendChild(button);
+    return button;
+  }
+
+  function openDetails(lead) {
+    detailsGrid.replaceChildren();
+    addField(detailsGrid, 'آیدی روبیکا', lead.rubika);
+    addField(detailsGrid, 'نوع مشاوره', lead.service);
+    addField(detailsGrid, 'سن', lead.age + ' سال');
+    addField(detailsGrid, 'قد', lead.height + ' سانتی‌متر');
+    addField(detailsGrid, 'وزن فعلی', lead.weight + ' کیلوگرم');
+    addField(detailsGrid, 'وزن هدف', lead.goal);
+    addField(detailsGrid, 'فعالیت ورزشی', lead.activity);
+    addField(detailsGrid, 'زمان ثبت', new Date(lead.createdAt).toLocaleString('fa-IR'));
+    detailsPanel.classList.remove('hidden');
+    detailsPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function visibleLeads() {
+    const query = searchInput.value.trim().toLocaleLowerCase();
+    const status = filterSelect.value;
+    return allLeads.filter(lead => {
+      const matchesText = !query ||
+        String(lead.rubika || '').toLocaleLowerCase().includes(query) ||
+        String(lead.service || '').toLocaleLowerCase().includes(query);
+      const matchesStatus = status === 'all' || lead.status === status;
+      return matchesText && matchesStatus;
+    });
+  }
+
+  function renderLeads() {
+    leadsBox.replaceChildren();
+    const filtered = visibleLeads();
+    const total = allLeads.length;
+    const newCount = allLeads.filter(lead => lead.status === 'new').length;
+    const contactedCount = allLeads.filter(lead => lead.status === 'contacted').length;
+    document.getElementById('coachTotal').textContent = faNumber(total);
+    document.getElementById('coachNew').textContent = faNumber(newCount);
+    document.getElementById('coachContacted').textContent = faNumber(contactedCount);
+    countText.textContent = faNumber(filtered.length) + ' درخواست در این فهرست';
+    if (!filtered.length) {
+      const empty = document.createElement('div');
+      empty.className = 'coach-empty';
+      empty.textContent = total ? 'درخواستی مطابق جستجو یا فیلتر پیدا نشد.' : 'هنوز درخواستی ثبت نشده است.';
+      leadsBox.appendChild(empty);
+      return;
+    }
+
+    filtered.forEach(lead => {
+      const card = document.createElement('article');
+      card.className = 'coach-lead';
+      const head = document.createElement('div');
+      head.className = 'coach-lead-head';
+      const title = document.createElement('div');
+      title.className = 'coach-lead-title';
+      title.textContent = 'درخواست ' + new Date(lead.createdAt).toLocaleString('fa-IR');
+      const badge = document.createElement('span');
+      badge.className = 'coach-state' + (lead.status === 'contacted' ? ' contacted' : '');
+      badge.textContent = lead.status === 'contacted' ? 'پیگیری‌شده' : 'جدید';
+      head.append(title, badge);
+
+      const grid = document.createElement('div');
+      grid.className = 'coach-lead-grid';
+      addField(grid, 'آیدی روبیکا', lead.rubika);
+      addField(grid, 'نوع مشاوره', lead.service);
+      addField(grid, 'سن', lead.age + ' سال');
+      addField(grid, 'وزن فعلی', lead.weight + ' کیلوگرم');
+
+      const actions = document.createElement('div');
+      actions.className = 'coach-lead-actions';
+      makeButton(actions, 'جزئیات درخواست', '', () => openDetails(lead));
+      makeButton(actions, 'کپی آیدی', '', async () => {
+        try {
+          await navigator.clipboard.writeText(String(lead.rubika || ''));
+          showMessage(dashboardMessage, 'آیدی روبیکا کپی شد.', false);
+        } catch (_) {
+          showMessage(dashboardMessage, 'کپی خودکار در این مرورگر در دسترس نیست.', true);
+        }
+      });
+      makeButton(actions, lead.status === 'contacted' ? 'بازگرداندن به جدید' : 'علامت‌گذاری: پیگیری شد', 'success', async event => {
+        const button = event.currentTarget;
+        button.disabled = true;
+        try {
+          await api('/api/admin/leads/' + encodeURIComponent(lead.id), {
+            method: 'PUT',
+            body: JSON.stringify({ status: lead.status === 'contacted' ? 'new' : 'contacted' })
+          });
+          await loadLeads(false);
+          showMessage(dashboardMessage, 'وضعیت درخواست به‌روزرسانی شد.', false);
+        } catch (error) {
+          showMessage(dashboardMessage, error.message, true);
+          button.disabled = false;
+        }
+      });
+      makeButton(actions, 'حذف درخواست', 'danger', async event => {
+        if (!window.confirm('این درخواست برای همیشه حذف شود؟')) return;
+        const button = event.currentTarget;
+        button.disabled = true;
+        try {
+          await api('/api/admin/leads/' + encodeURIComponent(lead.id), { method: 'DELETE' });
+          await loadLeads(false);
+          detailsPanel.classList.add('hidden');
+          showMessage(dashboardMessage, 'درخواست حذف شد.', false);
+        } catch (error) {
+          showMessage(dashboardMessage, error.message, true);
+          button.disabled = false;
+        }
+      });
+
+      card.append(head, grid, actions);
+      leadsBox.appendChild(card);
+    });
+  }
+
+  async function loadLeads(append) {
+    clearMessage(dashboardMessage);
+    const query = new URLSearchParams({ limit: '50' });
+    if (append && nextCursor) query.set('cursor', nextCursor);
+    const data = await api('/api/admin/leads?' + query.toString());
+    if (!Array.isArray(data.leads)) throw new Error('پاسخ سرور برای فهرست درخواست‌ها معتبر نیست.');
+    if (!append) allLeads = [];
+    allLeads = allLeads.concat(data.leads);
+    nextCursor = data.cursor || null;
+    olderButton.classList.toggle('hidden', !nextCursor);
+    renderLeads();
+  }
+
+  async function login(candidate, fromSession) {
+    token = candidate;
+    await loadLeads(false);
+    saveToken(token);
+    tokenInput.value = '';
+    loginPanel.classList.add('hidden');
+    dashboard.classList.remove('hidden');
+    clearMessage(loginMessage);
+  }
+
+  loginButton.addEventListener('click', async () => {
+    clearMessage(loginMessage);
+    const candidate = tokenInput.value.trim();
+    if (candidate.length < 32) {
+      showMessage(loginMessage, 'رمز دسترسی معتبر نیست.', true);
+      return;
+    }
+    loginButton.disabled = true;
+    try {
+      await login(candidate, false);
+    } catch (error) {
+      token = '';
+      showMessage(loginMessage, error.message, true);
+    } finally {
+      loginButton.disabled = false;
+    }
+  });
+
+  document.getElementById('coachRefreshButton').addEventListener('click', async () => {
+    try { await loadLeads(false); }
+    catch (error) { showMessage(dashboardMessage, error.message, true); }
+  });
+
+  olderButton.addEventListener('click', async () => {
+    olderButton.disabled = true;
+    try { await loadLeads(true); }
+    catch (error) { showMessage(dashboardMessage, error.message, true); }
+    finally { olderButton.disabled = false; }
+  });
+
+  document.getElementById('coachLogoutButton').addEventListener('click', () => {
+    clearSavedToken();
+    token = '';
+    allLeads = [];
+    nextCursor = null;
+    dashboard.classList.add('hidden');
+    loginPanel.classList.remove('hidden');
+    tokenInput.value = '';
+    clearMessage(loginMessage);
+    clearMessage(dashboardMessage);
+    tokenInput.focus();
+  });
+
+  document.getElementById('coachCloseDetails').addEventListener('click', () => {
+    detailsPanel.classList.add('hidden');
+  });
+  searchInput.addEventListener('input', renderLeads);
+  filterSelect.addEventListener('change', renderLeads);
+  customerTab.addEventListener('click', () => setView('customer'));
+  coachTab.addEventListener('click', () => setView('coach'));
+
+  if (window.location.hash === '#coach') setView('coach');
+  else setView('customer');
+})();
+</script>
+
 </body>
 </html>
